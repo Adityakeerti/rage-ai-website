@@ -207,7 +207,7 @@ export default function LaunchSite() {
   return (
     <div className="w-full min-h-screen bg-lp-bg text-lp-ink font-sans select-text flex flex-col items-start justify-start antialiased">
       {/* Nav Bar */}
-      <header className="h-[60px] w-full border-b border-lp-ink-rule px-10 flex items-center justify-between shrink-0 bg-lp-bg">
+      <header className="h-[60px] w-full border-b border-lp-ink-rule px-6 sm:px-10 flex items-center justify-between shrink-0 bg-lp-bg">
         <div className="font-mono text-[13px] font-bold tracking-[3px] text-lp-ink select-none">
           R.A.G.E.
         </div>
@@ -223,7 +223,7 @@ export default function LaunchSite() {
         <div className="w-full lg:w-[58%] flex flex-col items-start justify-start pb-12">
           
           {/* Main Content Area (Left-Anchored Column) */}
-          <main className="w-full max-w-[760px] px-10 pt-[60px] flex flex-col items-start justify-start shrink-0">
+          <main className="w-full max-w-[760px] px-6 sm:px-10 pt-10 sm:pt-[60px] flex flex-col items-start justify-start shrink-0">
             
             {/* Pre-label (Rule 1 of Accent) */}
             <div className="font-mono text-[11px] tracking-[3px] text-lp-accent uppercase font-bold mb-5 select-none">
@@ -231,21 +231,21 @@ export default function LaunchSite() {
             </div>
 
             {/* Headline */}
-            <h1 className="font-bebas text-[80px] leading-[0.92] tracking-[1px] text-lp-ink uppercase text-left select-none">
+            <h1 className="font-bebas text-[42px] sm:text-[60px] md:text-[72px] lg:text-[80px] leading-[0.95] tracking-[1px] text-lp-ink uppercase text-left select-none">
               COMMAND EVERYTHING.
               <br />
               IT DOESN'T ASK TWICE.
             </h1>
 
             {/* RAGE Acronym Expansion */}
-            <div className="flex items-center gap-0 mt-6 mb-1 select-none" aria-label="Rarely Appreciated Genius Entity">
+            <div className="flex flex-wrap gap-x-4 gap-y-2 mt-6 mb-1 select-none" aria-label="Rarely Appreciated Genius Entity">
               {[
                 { letter: 'R', word: 'ARELY' },
                 { letter: 'A', word: 'PPRECIATED' },
                 { letter: 'G', word: 'ENIUS' },
                 { letter: 'E', word: 'NTITY' },
               ].map(({ letter, word }, i) => (
-                <span key={i} className="font-mono text-[11px] tracking-[1px] mr-4">
+                <span key={i} className="font-mono text-[11px] tracking-[1px]">
                   <span className="text-lp-accent font-bold">{letter}</span>
                   <span className="text-lp-ink-ghost font-normal">{word}</span>
                 </span>
@@ -261,31 +261,31 @@ export default function LaunchSite() {
             </p>
 
             {/* Countdown Timer */}
-            <div className="flex items-center gap-4 mb-8 font-bebas select-none">
+            <div className="flex items-center gap-3 sm:gap-4 mb-6 sm:mb-8 font-bebas select-none">
               <div className="flex flex-col items-center">
-                <span className="text-[36px] text-lp-ink leading-none">{timeLeft.days.toString().padStart(2, '0')}</span>
+                <span className="text-[28px] sm:text-[36px] text-lp-ink leading-none">{timeLeft.days.toString().padStart(2, '0')}</span>
                 <span className="font-mono text-[9px] text-lp-ink-ghost tracking-[2px] mt-1">DAYS</span>
               </div>
               
               {/* Separator exception of Accent */}
-              <span className="text-[36px] text-lp-accent leading-none select-none">:</span>
+              <span className="text-[28px] sm:text-[36px] text-lp-accent leading-none select-none">:</span>
               
               <div className="flex flex-col items-center">
-                <span className="text-[36px] text-lp-ink leading-none">{timeLeft.hours.toString().padStart(2, '0')}</span>
+                <span className="text-[28px] sm:text-[36px] text-lp-ink leading-none">{timeLeft.hours.toString().padStart(2, '0')}</span>
                 <span className="font-mono text-[9px] text-lp-ink-ghost tracking-[2px] mt-1">HRS</span>
               </div>
               
-              <span className="text-[36px] text-lp-accent leading-none select-none">:</span>
+              <span className="text-[28px] sm:text-[36px] text-lp-accent leading-none select-none">:</span>
               
               <div className="flex flex-col items-center">
-                <span className="text-[36px] text-lp-ink leading-none">{timeLeft.minutes.toString().padStart(2, '0')}</span>
+                <span className="text-[28px] sm:text-[36px] text-lp-ink leading-none">{timeLeft.minutes.toString().padStart(2, '0')}</span>
                 <span className="font-mono text-[9px] text-lp-ink-ghost tracking-[2px] mt-1">MIN</span>
               </div>
               
-              <span className="text-[36px] text-lp-accent leading-none select-none">:</span>
+              <span className="text-[28px] sm:text-[36px] text-lp-accent leading-none select-none">:</span>
               
               <div className="flex flex-col items-center">
-                <span className="text-[36px] text-lp-ink leading-none">{timeLeft.seconds.toString().padStart(2, '0')}</span>
+                <span className="text-[28px] sm:text-[36px] text-lp-ink leading-none">{timeLeft.seconds.toString().padStart(2, '0')}</span>
                 <span className="font-mono text-[9px] text-lp-ink-ghost tracking-[2px] mt-1">SEC</span>
               </div>
             </div>
@@ -299,7 +299,7 @@ export default function LaunchSite() {
             >
               {!submitted ? (
                 <>
-                  <form onSubmit={handleSubmit} className="flex w-full select-none">
+                  <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row w-full select-none gap-3 sm:gap-0">
                     <input 
                       type="email" 
                       required
@@ -307,15 +307,15 @@ export default function LaunchSite() {
                       value={email}
                       onChange={(e) => { setEmail(e.target.value); if (submitError) setSubmitError(''); }}
                       placeholder="Enter your email address..." 
-                      className={`flex-1 h-12 px-4 bg-lp-surface border-[1.5px] border-r-0 text-[13px] text-lp-ink placeholder-lp-ink-ghost focus:border-lp-accent outline-none font-sans disabled:opacity-50 ${
+                      className={`flex-1 h-16 px-6 bg-lp-surface border-[1.5px] text-[15px] text-lp-ink placeholder-lp-ink-ghost focus:border-lp-accent outline-none font-sans disabled:opacity-50 ${
                         submitError ? 'border-[#E8002D]' : 'border-lp-ink-rule'
-                      }`}
+                      } border-b-[1.5px] sm:border-b-[1.5px] sm:border-r-0`}
                     />
                     {/* Submit Button (Rule 3 of Accent) */}
                     <button 
                       type="submit"
                       disabled={isLoading}
-                      className={`h-12 px-5 bg-lp-accent border-[1.5px] border-lp-accent hover:bg-[#C0001F] hover:border-[#C0001F] text-white font-mono text-[11px] font-bold tracking-[2px] transition-all cursor-pointer select-none ${isLoading ? 'opacity-50 cursor-wait' : ''}`}
+                      className={`h-16 px-6 bg-lp-accent border-[1.5px] border-lp-accent hover:bg-[#C0001F] hover:border-[#C0001F] text-white font-mono text-[12px] font-bold tracking-[2px] transition-all cursor-pointer select-none rounded-none w-full sm:w-auto ${isLoading ? 'opacity-50 cursor-wait' : ''}`}
                     >
                       {isLoading ? 'SUBMITTING...' : 'GET EARLY ACCESS'}
                     </button>
@@ -359,14 +359,14 @@ export default function LaunchSite() {
           </main>
 
           {/* Divider */}
-          <div className="w-full max-w-[680px] mx-10 my-10 border-t border-lp-ink-rule shrink-0"></div>
+          <div className="w-[calc(100%-3rem)] sm:w-[calc(100%-5rem)] max-w-[680px] mx-6 sm:mx-10 my-6 sm:my-10 border-t border-lp-ink-rule shrink-0"></div>
 
           {/* How It Works */}
-          <section className="w-full max-w-[760px] px-10 pb-2 shrink-0">
+          <section className="w-full max-w-[760px] px-6 sm:px-10 pb-2 shrink-0">
             <h2 className="font-mono text-[11px] tracking-[3px] text-lp-ink-ghost uppercase font-bold mb-4 select-none">
               HOW IT WORKS //
             </h2>
-            <div className="grid grid-cols-3 gap-[1px] bg-lp-ink-rule border border-lp-ink-rule max-w-[680px]">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-[1px] bg-lp-ink-rule border border-lp-ink-rule max-w-[680px]">
               {/* Step 01 */}
               <div 
                 className="bg-[#F5F2EE] hover:bg-white border-t-[2.5px] border-t-transparent hover:border-t-lp-accent p-[13.5px_18px_16px_18px] flex flex-col justify-start transition-all duration-200 cursor-crosshair select-none"
@@ -401,10 +401,10 @@ export default function LaunchSite() {
           </section>
 
           {/* Divider */}
-          <div className="w-full max-w-[680px] mx-10 my-10 border-t border-lp-ink-rule shrink-0"></div>
+          <div className="w-[calc(100%-3rem)] sm:w-[calc(100%-5rem)] max-w-[680px] mx-6 sm:mx-10 my-6 sm:my-10 border-t border-lp-ink-rule shrink-0"></div>
 
           {/* Example Commands */}
-          <section className="w-full max-w-[760px] px-10 pb-2 shrink-0">
+          <section className="w-full max-w-[760px] px-6 sm:px-10 pb-2 shrink-0">
             <h2 className="font-mono text-[11px] tracking-[3px] text-lp-ink-ghost uppercase font-bold mb-4 select-none">
               EXAMPLE_COMMANDS //
             </h2>
@@ -441,14 +441,14 @@ export default function LaunchSite() {
           </section>
 
           {/* Divider */}
-          <div className="w-full max-w-[680px] mx-10 my-10 border-t border-lp-ink-rule shrink-0"></div>
+          <div className="w-[calc(100%-3rem)] sm:w-[calc(100%-5rem)] max-w-[680px] mx-6 sm:mx-10 my-6 sm:my-10 border-t border-lp-ink-rule shrink-0"></div>
 
           {/* Features Grid */}
-          <section className="w-full max-w-[760px] px-10 pb-12 shrink-0">
+          <section className="w-full max-w-[760px] px-6 sm:px-10 pb-12 shrink-0">
             <h2 className="font-mono text-[11px] tracking-[3px] text-lp-ink-ghost uppercase font-bold mb-4 select-none">
               KEY FEATURES //
             </h2>
-            <div className="grid grid-cols-3 gap-[1px] bg-lp-ink-rule border border-lp-ink-rule max-w-[680px]">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-[1px] bg-lp-ink-rule border border-lp-ink-rule max-w-[680px]">
               {/* Cell 01 */}
               <div 
                 className="bg-[#F5F2EE] hover:bg-white border-t-[2.5px] border-t-transparent hover:border-t-lp-accent p-[13.5px_18px_16px_18px] flex flex-col justify-start transition-all duration-200 cursor-help select-none"
@@ -528,7 +528,7 @@ export default function LaunchSite() {
       </div>
 
       {/* Footer */}
-      <footer className="w-full border-t border-lp-ink-rule px-10 py-5 flex items-center justify-between shrink-0 mt-auto bg-lp-bg">
+      <footer className="w-full border-t border-lp-ink-rule px-6 sm:px-10 py-5 flex flex-col sm:flex-row gap-3 items-center justify-between shrink-0 mt-auto bg-lp-bg text-center">
         <div className="font-mono text-[11px] text-lp-ink-rule tracking-[2px] select-none">R.A.G.E // 2025</div>
         <div className="font-sans text-[11px] text-lp-ink-ghost font-normal select-none">Rarely Appreciated Genius Entity</div>
       </footer>

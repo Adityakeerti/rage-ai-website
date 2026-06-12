@@ -114,6 +114,11 @@ html, body, #root {
 ::-webkit-scrollbar-track { background: #1b0909; }
 ::-webkit-scrollbar-thumb { background: #FF003C; border-radius: 2px; }
 
+/* Enable smooth kinetic scroll on iOS/Android touch devices */
+.overflow-y-auto, .overflow-auto, .r-comms {
+  -webkit-overflow-scrolling: touch;
+}
+
 /* ── Nav item ───────────────────────────────────────────────────── */
 .nav-item {
   display: flex;
@@ -224,11 +229,22 @@ html, body, #root {
   will-change: transform;
   cursor: none !important;
 }
-#screen1.zoomed-in {
-  transform: scale(1.5) translate(-24%, -10%);
+@media (min-width: 768px) {
+  #screen1.zoomed-in {
+    transform: scale(1.5) translate(-24%, -10%);
+  }
+  #screen1.zoomed-chat {
+    transform: scale(1.5) translate(-24%, 10%);
+  }
 }
-#screen1.zoomed-chat {
-  transform: scale(1.5) translate(-24%, 10%);
+
+@media (max-width: 767px) {
+  #screen1.zoomed-in {
+    transform: scale(1.15) translate(0%, -18%);
+  }
+  #screen1.zoomed-chat {
+    transform: scale(1.15) translate(0%, -10%);
+  }
 }
 #screen1.zoomed-out {
   transform: scale(0.9) translate(0, 0);

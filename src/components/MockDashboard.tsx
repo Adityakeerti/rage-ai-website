@@ -268,8 +268,8 @@ export default function MockDashboard({ onComplete }: { onComplete?: () => void 
           behavior: 'auto' // instant scroll
         });
       }
-    } else if (msgs.length <= 2 && chatContainerRef.current) {
-      // Smooth scroll for the initial greeting messages using container scrollTo
+    } else if (chatContainerRef.current) {
+      // Smooth scroll to bottom for all other logs (greetings, actions, results, sys)
       chatContainerRef.current.scrollTo({
         top: chatContainerRef.current.scrollHeight,
         behavior: 'smooth'
@@ -321,7 +321,7 @@ export default function MockDashboard({ onComplete }: { onComplete?: () => void 
       <div className="crt-vignette" />
 
       {/* ─── LEFT SIDEBAR ─── */}
-      <div className="w-[240px] flex-shrink-0 bg-[#0d0505] border-r border-[#2a1616] flex flex-col relative z-10 r-blur-target">
+      <div className="hidden md:flex w-[240px] flex-shrink-0 bg-[#0d0505] border-r border-[#2a1616] flex-col relative z-10 r-blur-target">
         <div className="h-16 border-b border-[#2a1616] flex items-center px-5 gap-3">
           <div className="w-8 h-8 bg-[#FF003C] cyber-chamfer-sm flex items-center justify-center font-bold text-black font-display text-lg">R</div>
           <div>
@@ -343,31 +343,31 @@ export default function MockDashboard({ onComplete }: { onComplete?: () => void 
       <div className="flex-1 flex flex-col relative">
         {/* Top Header */}
         <div className="h-[42px] border-b border-[#2a1616] flex items-center justify-between px-4 text-[10px] bg-[#0a0404] z-10 relative">
-          <div className="flex gap-6 text-[#af8786] tracking-widest items-center">
-            <span className="flex items-center gap-1.5"><span className="material-symbols-outlined text-[14px]">memory</span> CPU: 6.6%</span>
-            <span className="flex items-center gap-1.5"><span className="material-symbols-outlined text-[14px]">storage</span> RAM: 11.4/23.8GB</span>
+          <div className="flex gap-4 sm:gap-6 text-[#af8786] tracking-widest items-center">
+            <span className="hidden sm:flex items-center gap-1.5"><span className="material-symbols-outlined text-[14px]">memory</span> CPU: 6.6%</span>
+            <span className="hidden sm:flex items-center gap-1.5"><span className="material-symbols-outlined text-[14px]">storage</span> RAM: 11.4/23.8GB</span>
             <span className="text-[#00FF9C] flex items-center gap-1.5 font-bold">
               <div className="w-1.5 h-1.5 bg-[#00FF9C] rounded-full animate-pulse shadow-[0_0_5px_#00FF9C]" />
               UPLINK_STABLE
             </span>
           </div>
-          <div className="flex gap-4 items-center">
-            <div className="flex items-center gap-2 text-[#5f3e3e]">
+          <div className="flex gap-3 sm:gap-4 items-center">
+            <div className="hidden md:flex items-center gap-2 text-[#5f3e3e]">
               <span className="uppercase tracking-widest">LLM_PROVIDER:</span>
               <span className="text-[#ffdad8] border border-[#5f3e3e] px-2 py-0.5 rounded-sm bg-[#1b0909]">Auto (Fallback)</span>
             </div>
-            <span className="material-symbols-outlined text-[16px] text-[#5f3e3e] cursor-pointer hover:text-[#ffdad8]">bar_chart</span>
-            <span className="material-symbols-outlined text-[16px] text-[#5f3e3e] cursor-pointer hover:text-[#ffdad8]">alarm</span>
-            <span className="material-symbols-outlined text-[16px] text-[#5f3e3e] cursor-pointer hover:text-[#ffdad8]">fact_check</span>
+            <span className="hidden sm:inline-block material-symbols-outlined text-[16px] text-[#5f3e3e] cursor-pointer hover:text-[#ffdad8]">bar_chart</span>
+            <span className="hidden sm:inline-block material-symbols-outlined text-[16px] text-[#5f3e3e] cursor-pointer hover:text-[#ffdad8]">alarm</span>
+            <span className="hidden sm:inline-block material-symbols-outlined text-[16px] text-[#5f3e3e] cursor-pointer hover:text-[#ffdad8]">fact_check</span>
             <span className="material-symbols-outlined text-[16px] text-[#5f3e3e] cursor-pointer hover:text-[#ffdad8]">settings</span>
           </div>
         </div>
 
         {/* Workspace */}
-        <div className="flex-1 flex overflow-hidden relative">
+        <div className="flex-1 flex flex-col md:flex-row overflow-hidden relative">
           
           {/* Visualizer Area */}
-          <div className="flex-1 relative flex flex-col border-r border-[#2a1616] r-blur-target">
+          <div className="h-[35vh] w-full border-b border-[#2a1616] md:h-auto md:w-auto md:flex-1 md:border-r md:border-b-0 relative flex flex-col r-blur-target">
             <div className="absolute top-4 left-4 z-20 text-[10px] text-[#ffdad8] font-bold tracking-widest flex items-center gap-2">
               ENTITY_VISUALIZATION <span className="text-[#5f3e3e] font-normal">0xRAGE_CORE</span>
             </div>
@@ -388,10 +388,18 @@ export default function MockDashboard({ onComplete }: { onComplete?: () => void 
           </div>
 
           {/* Right Panel: Comm Log & Quick Actions */}
-          <div className="w-[420px] flex-shrink-0 flex flex-col bg-[#0a0404] relative z-10">
+          <div className="w-full md:w-[420px] flex-shrink-0 flex flex-col bg-[#0a0404] relative z-10 flex-1 md:flex-initial">
             <div className="h-10 border-b border-[#2a1616] flex items-center px-4 justify-between text-[10px] text-[#ffdad8] tracking-widest font-bold bg-[#150808]">
-              COMMUNICATION_LOG
-              <span className="flex items-center gap-1.5 text-[#5f3e3e] font-normal"><span className="material-symbols-outlined text-[14px]">lock</span> ENCRYPTED</span>
+              <span className="truncate">COMMUNICATION_LOG</span>
+              <div className="flex items-center gap-3">
+                <button 
+                  onClick={handleOverride}
+                  className="md:hidden px-2 py-0.5 border border-[#FF003C] text-[#FF003C] hover:bg-[#FF003C]/10 transition-colors text-[9px] font-bold tracking-widest cursor-pointer rounded-sm"
+                >
+                  SKIP INTRO
+                </button>
+                <span className="hidden sm:flex items-center gap-1.5 text-[#5f3e3e] font-normal"><span className="material-symbols-outlined text-[14px]">lock</span> ENCRYPTED</span>
+              </div>
             </div>
             
             <div ref={chatContainerRef} className="flex-1 overflow-y-auto p-4 space-y-4 r-comms">
@@ -399,10 +407,10 @@ export default function MockDashboard({ onComplete }: { onComplete?: () => void 
               <div ref={chatEndRef} />
             </div>
 
-            <div className="h-[260px] border-t border-[#2a1616] flex flex-col bg-[#0d0505] r-cmd-bar">
+            <div className="h-[320px] md:h-[260px] border-t border-[#2a1616] flex flex-col bg-[#0d0505] r-cmd-bar">
               <div className="px-4 py-2 border-b border-[#1b0909]">
                 <div className="text-[9px] text-[#5f3e3e] tracking-widest uppercase mb-2">QUICK_ACTIONS //</div>
-                <div className="grid grid-cols-4 gap-1.5">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
                   {QUICK_CHIPS.map((chip, i) => (
                     <button key={i} className="flex items-center justify-center gap-1.5 border border-[#2a1616] bg-[#150808] hover:bg-[#1b0909] text-[9px] text-[#af8786] hover:text-[#ffdad8] py-1.5 rounded-sm transition-colors">
                       <span className="material-symbols-outlined text-[12px]">{chip.icon}</span>
