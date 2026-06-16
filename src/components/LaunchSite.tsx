@@ -256,9 +256,22 @@ export default function LaunchSite() {
             <div className="w-12 h-[2px] bg-lp-accent mt-7 mb-6"></div>
 
             {/* Description */}
-            <p className="text-[15px] leading-[1.7] text-lp-ink-muted font-normal mb-10 text-left">
+            <p className="text-[15px] leading-[1.7] text-lp-ink-muted font-normal mb-5 text-left">
               A local, LLM-powered Windows automation agent. Type or speak any command — R.A.G.E. executes it directly on your PC. No clicking. No scripting. No asking permission.
             </p>
+
+            {/* Learn More Button */}
+            <div className="mb-10 select-none">
+              <a 
+                href="#how-it-works" 
+                className="inline-flex items-center gap-2 px-4 py-2 border border-lp-ink-rule bg-lp-bg hover:bg-lp-surface text-lp-ink font-mono text-[11px] font-bold tracking-[1.5px] uppercase transition-colors duration-150 cursor-pointer"
+                onMouseEnter={() => triggerHud('NAVIGATION: SCROLL_TARGET', 'ANCHOR: #how-it-works', 'ACTION: SCROLL_TO_OVERVIEW')}
+                onMouseLeave={resetHud}
+              >
+                <span>Learn More</span>
+                <span className="material-symbols-outlined text-[12px] animate-bounce">arrow_downward</span>
+              </a>
+            </div>
 
             {/* Countdown Timer */}
             <div className="flex items-center gap-3 sm:gap-4 mb-6 sm:mb-8 font-bebas select-none">
@@ -362,14 +375,14 @@ export default function LaunchSite() {
           <div className="w-[calc(100%-3rem)] sm:w-[calc(100%-5rem)] max-w-[680px] mx-6 sm:mx-10 my-6 sm:my-10 border-t border-lp-ink-rule shrink-0"></div>
 
           {/* How It Works */}
-          <section className="w-full max-w-[760px] px-6 sm:px-10 pb-2 shrink-0">
+          <section id="how-it-works" className="w-full max-w-[760px] px-6 sm:px-10 pb-2 shrink-0 scroll-mt-20">
             <h2 className="font-mono text-[11px] tracking-[3px] text-lp-ink-ghost uppercase font-bold mb-4 select-none">
               HOW IT WORKS //
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-[1px] bg-lp-ink-rule border border-lp-ink-rule max-w-[680px]">
               {/* Step 01 */}
               <div 
-                className="bg-[#F5F2EE] hover:bg-white border-t-[2.5px] border-t-transparent hover:border-t-lp-accent p-[13.5px_18px_16px_18px] flex flex-col justify-start transition-all duration-200 cursor-crosshair select-none"
+                className="bg-[#F5F2EE] border-t-[2.5px] border-t-transparent p-[13.5px_18px_16px_18px] flex flex-col justify-start select-none"
                 onMouseEnter={() => triggerHud('INTENT_INPUT: STAGE_01', 'SOURCE: NATURAL_SPEECH_OR_TXT', 'INTENT_BUFFER: SYNCED')}
                 onMouseLeave={resetHud}
               >
@@ -379,7 +392,7 @@ export default function LaunchSite() {
               </div>
               {/* Step 02 */}
               <div 
-                className="bg-[#F5F2EE] hover:bg-white border-t-[2.5px] border-t-transparent hover:border-t-lp-accent p-[13.5px_18px_16px_18px] flex flex-col justify-start transition-all duration-200 cursor-crosshair select-none"
+                className="bg-[#F5F2EE] border-t-[2.5px] border-t-transparent p-[13.5px_18px_16px_18px] flex flex-col justify-start select-none"
                 onMouseEnter={() => triggerHud('COMPILER: STAGE_02', 'LLM_ENGINE: OPTIMIZED_LLAMA_3_8B', 'CONFIDENCE_FREQ: 98.6%')}
                 onMouseLeave={resetHud}
               >
@@ -389,7 +402,7 @@ export default function LaunchSite() {
               </div>
               {/* Step 03 */}
               <div 
-                className="bg-[#F5F2EE] hover:bg-white border-t-[2.5px] border-t-transparent hover:border-t-lp-accent p-[13.5px_18px_16px_18px] flex flex-col justify-start transition-all duration-200 cursor-crosshair select-none"
+                className="bg-[#F5F2EE] border-t-[2.5px] border-t-transparent p-[13.5px_18px_16px_18px] flex flex-col justify-start select-none"
                 onMouseEnter={() => triggerHud('OS_DISPATCHER: STAGE_03', 'WIN32_API: INJECT_SYS_CALL', 'STATUS: COMMAND_SUCCESS')}
                 onMouseLeave={resetHud}
               >
@@ -404,7 +417,7 @@ export default function LaunchSite() {
           <div className="w-[calc(100%-3rem)] sm:w-[calc(100%-5rem)] max-w-[680px] mx-6 sm:mx-10 my-6 sm:my-10 border-t border-lp-ink-rule shrink-0"></div>
 
           {/* Example Commands */}
-          <section className="w-full max-w-[760px] px-6 sm:px-10 pb-2 shrink-0">
+          <section id="example-commands" className="w-full max-w-[760px] px-6 sm:px-10 pb-2 shrink-0 scroll-mt-20">
             <h2 className="font-mono text-[11px] tracking-[3px] text-lp-ink-ghost uppercase font-bold mb-4 select-none">
               EXAMPLE_COMMANDS //
             </h2>
@@ -444,14 +457,14 @@ export default function LaunchSite() {
           <div className="w-[calc(100%-3rem)] sm:w-[calc(100%-5rem)] max-w-[680px] mx-6 sm:mx-10 my-6 sm:my-10 border-t border-lp-ink-rule shrink-0"></div>
 
           {/* Features Grid */}
-          <section className="w-full max-w-[760px] px-6 sm:px-10 pb-12 shrink-0">
+          <section id="key-features" className="w-full max-w-[760px] px-6 sm:px-10 pb-12 shrink-0 scroll-mt-20">
             <h2 className="font-mono text-[11px] tracking-[3px] text-lp-ink-ghost uppercase font-bold mb-4 select-none">
               KEY FEATURES //
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-[1px] bg-lp-ink-rule border border-lp-ink-rule max-w-[680px]">
               {/* Cell 01 */}
               <div 
-                className="bg-[#F5F2EE] hover:bg-white border-t-[2.5px] border-t-transparent hover:border-t-lp-accent p-[13.5px_18px_16px_18px] flex flex-col justify-start transition-all duration-200 cursor-help select-none"
+                className="bg-[#F5F2EE] border-t-[2.5px] border-t-transparent p-[13.5px_18px_16px_18px] flex flex-col justify-start select-none"
                 onMouseEnter={() => triggerHud('FEATURE: NL_UNDERSTANDING', 'ENGINE: NEURAL_PARSER_V2', 'KEYBOARD_VOICE: PARSING_ACTIVE')}
                 onMouseLeave={resetHud}
               >
@@ -461,7 +474,7 @@ export default function LaunchSite() {
               </div>
               {/* Cell 02 */}
               <div 
-                className="bg-[#F5F2EE] hover:bg-white border-t-[2.5px] border-t-transparent hover:border-t-lp-accent p-[13.5px_18px_16px_18px] flex flex-col justify-start transition-all duration-200 cursor-help select-none"
+                className="bg-[#F5F2EE] border-t-[2.5px] border-t-transparent p-[13.5px_18px_16px_18px] flex flex-col justify-start select-none"
                 onMouseEnter={() => triggerHud('FEATURE: MULTI_LLM_CORE', 'ENGINE: HYBRID_LLM_DISPATCHER', 'FALLBACK: CLOUD_SECURE_API')}
                 onMouseLeave={resetHud}
               >
@@ -471,7 +484,7 @@ export default function LaunchSite() {
               </div>
               {/* Cell 03 */}
               <div 
-                className="bg-[#F5F2EE] hover:bg-white border-t-[2.5px] border-t-transparent hover:border-t-lp-accent p-[13.5px_18px_16px_18px] flex flex-col justify-start transition-all duration-200 cursor-help select-none"
+                className="bg-[#F5F2EE] border-t-[2.5px] border-t-transparent p-[13.5px_18px_16px_18px] flex flex-col justify-start select-none"
                 onMouseEnter={() => triggerHud('FEATURE: SYSTEM_HOOKS', 'WIN32_KERNEL: SYNCED', 'ACCESS_LEVEL: FULL_USER')}
                 onMouseLeave={resetHud}
               >
@@ -481,7 +494,7 @@ export default function LaunchSite() {
               </div>
               {/* Cell 04 */}
               <div 
-                className="bg-[#F5F2EE] hover:bg-white border-t-[2.5px] border-t-transparent hover:border-t-lp-accent p-[13.5px_18px_16px_18px] flex flex-col justify-start transition-all duration-200 cursor-help select-none"
+                className="bg-[#F5F2EE] border-t-[2.5px] border-t-transparent p-[13.5px_18px_16px_18px] flex flex-col justify-start select-none"
                 onMouseEnter={() => triggerHud('FEATURE: MACRO_REGISTRY', 'DATABASE: SQLITE_LOCAL_CACHE', 'SAVE_KEYS: ONE_WORD_REPLAY')}
                 onMouseLeave={resetHud}
               >
@@ -491,7 +504,7 @@ export default function LaunchSite() {
               </div>
               {/* Cell 05 */}
               <div 
-                className="bg-[#F5F2EE] hover:bg-white border-t-[2.5px] border-t-transparent hover:border-t-lp-accent p-[13.5px_18px_16px_18px] flex flex-col justify-start transition-all duration-200 cursor-help select-none"
+                className="bg-[#F5F2EE] border-t-[2.5px] border-t-transparent p-[13.5px_18px_16px_18px] flex flex-col justify-start select-none"
                 onMouseEnter={() => triggerHud('FEATURE: SECURITY_SHIELD', 'MODE: SANDBOX_BLOCKLIST', 'ABORT_STATE: ARMED')}
                 onMouseLeave={resetHud}
               >
@@ -501,7 +514,7 @@ export default function LaunchSite() {
               </div>
               {/* Cell 06 */}
               <div 
-                className="bg-[#F5F2EE] hover:bg-white border-t-[2.5px] border-t-transparent hover:border-t-lp-accent p-[13.5px_18px_16px_18px] flex flex-col justify-start transition-all duration-200 cursor-help select-none"
+                className="bg-[#F5F2EE] border-t-[2.5px] border-t-transparent p-[13.5px_18px_16px_18px] flex flex-col justify-start select-none"
                 onMouseEnter={() => triggerHud('FEATURE: ZERO_TRUST_ENV', 'NETWORK: LOCALHOST_ONLY', 'PRIVACY: ENCRYPTED_STORAGE')}
                 onMouseLeave={resetHud}
               >

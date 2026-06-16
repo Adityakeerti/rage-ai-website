@@ -110,7 +110,7 @@ function App() {
       {/* Screen 3 (Launch Website) */}
       <div
         className={`absolute inset-0 ${stage === 'reveal'
-            ? 'reveal-active pointer-events-auto overflow-y-auto bg-[#F5F2EE]'
+            ? 'reveal-active pointer-events-auto overflow-y-auto scroll-smooth bg-[#F5F2EE]'
             : 'opacity-0 pointer-events-none'
           }`}
       >
